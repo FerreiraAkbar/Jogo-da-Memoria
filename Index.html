@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Memória - Projeto Integrado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="game-header">
+    <h1>Memória Gamer</h1>
+    <div class="stats">
+      <span>Jogadas: <strong id="moves">0</strong></span>
+      <button id="restart-btn">Reiniciar</button>
+    </div>
+  </header>
+
+  <main class="memory-game">
+    <!-- Par 1 -->
+    <div class="memory-card" data-framework="controle">
+      <div class="front-face">🎮</div>
+      <div class="back-face">?</div>
+    </div>
+    <div class="memory-card" data-framework="controle">
+      <div class="front-face">🎮</div>
+      <div class="back-face">?</div>
+    </div>
+
+    <!-- Par 2 -->
+    <div class="memory-card" data-framework="foguete">
+      <div class="front-face">🚀</div>
+      <div class="back-face">?</div>
+    </div>
+    <div class="memory-card" data-framework="foguete">
+      <div class="front-face">🚀</div>
+      <div class="back-face">?</div>
+    </div>
+
+    <!-- Par 3 -->
+    <div class="memory-card" data-framework="robo">
+      <div class="front-face">🤖</div>
+      <div class="back-face">?</div>
+    </div>
+    <div class="memory-card" data-framework="robo">
+      <div class="front-face">🤖</div>
+      <div class="back-face">?</div>
+    </div>
+
+    <!-- Par 4 -->
+    <div class="memory-card" data-framework="alien">
+      <div class="front-face">👾</div>
+      <div class="back-face">?</div>
+    </div>
+    <div class="memory-card" data-framework="alien">
+      <div class="front-face">👾</div>
+      <div class="back-face">?</div>
+    </div>
+
+    <!-- Par 5 -->
+    <div class="memory-card" data-framework="trofeu">
+      <div class="front-face">🏆</div>
+      <div class="back-face">?</div>
+    </div>
+    <div class="memory-card" data-framework="trofeu">
+      <div class="front-face">🏆</div>
+      <div class="back-face">?</div>
+    </div>
+
+    <!-- Par 6 -->
+    <div class="memory-card" data-framework="raio">
+      <div class="front-face">⚡</div>
+      <div class="back-face">?</div>
+    </div>
+    <div class="memory-card" data-framework="raio">
+      <div class="front-face">⚡</div>
+      <div class="back-face">?</div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

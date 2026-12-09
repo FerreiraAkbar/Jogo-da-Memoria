@@ -1,0 +1,129 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f8fafc;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.game-header h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 1.1rem;
+}
+
+#restart-btn {
+  padding: 8px 16px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #0f172a;
+  background-color: #38bdf8;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#restart-btn:hover {
+  background-color: #7dd3fc;
+}
+
+#restart-btn:active {
+  transform: scale(0.95);
+}
+
+.memory-game {
+  width: 640px;
+  height: 480px;
+  display: flex;
+  flex-wrap: wrap;
+  perspective: 1000px; /* Cria a profundidade 3D */
+}
+
+.memory-card {
+  width: calc(25% - 10px);
+  height: calc(33.333% - 10px);
+  margin: 5px;
+  position: relative;
+  transform: scale(1);
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito elástico ao virar */
+  cursor: pointer;
+}
+
+.memory-card:active {
+  transform: scale(0.97);
+  transition: transform 0.2s;
+}
+
+.memory-card.flip {
+  transform: rotateY(180deg);
+}
+
+.front-face,
+.back-face {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  backface-visibility: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  user-select: none;
+}
+
+/* Frente da carta (quando virada) */
+.front-face {
+  background: #1e293b;
+  border: 2px solid #38bdf8;
+  transform: rotateY(180deg);
+}
+
+/* Verso da carta (fechada) */
+.back-face {
+  background: linear-gradient(45deg, #6366f1, #a855f7);
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: bold;
+}
+
+/* Efeito sutil ao passar o mouse na carta fechada */
+.memory-card:not(.flip):hover .back-face {
+  filter: brightness(1.15);
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 680px) {
+  .memory-game {
+    width: 95vw;
+    height: 70vh;
+  }
+  .front-face, .back-face {
+    font-size: 2.5rem;
+  }
+}
